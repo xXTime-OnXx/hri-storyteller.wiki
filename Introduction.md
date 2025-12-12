@@ -1,4 +1,4 @@
-# Introduction & System Overview
+# 1 Introduction & System Overview
 
 * Brief project description and objectives
 * High-level system architecture diagram
