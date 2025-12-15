@@ -15,7 +15,7 @@ Für die dynamische Generierung der Geschichte nutzen wir das Large Language Mod
 ## Sprachsynthese: Coqui TTS & FFmpeg
 Um dem Roboter eine angenehme, nicht-robotische Erzählstimme zu verleihen, benutzen wir ein TTS-Modell, welches lokal ausgeführt wird.
 
-* **Bibliothek:** Coqui TTS (`TTS`-Python-Paket)
+* **Bibliothek:** Coqui TTS
 * **Modell:** `tts_models/en/vctk/vits`
 * **Verwendung:** Umwandlung der generierten Text-Antworten in Audio-Dateien (`.wav`).
 * **Technische Integration:**
