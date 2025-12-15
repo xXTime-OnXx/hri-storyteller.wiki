@@ -1,6 +1,6 @@
 # Externe Lösungen und Algorithmen
 
-Um die Funktionalität unseres interaktiven Storytellings zu gewährleisten, greifen wir auf eine Kombination aus Cloud-Services (für rechenintensive Intelligenz) und lokalen Bibliotheken (für geringe Latenz und Datenschutz) zurück.
+Um die Funktionalität unseres interaktiven Storytellings zu gewährleisten, greifen wir auf eine Kombination aus Cloud-Services und lokalen Bibliotheken zurück.
 
 ## Story & Logik: Google Gemini API (Cloud Service)
 Für die dynamische Generierung der Geschichte nutzen wir das Large Language Model (LLM) von Google.
