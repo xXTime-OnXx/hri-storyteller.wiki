@@ -35,7 +35,7 @@ Unser Hauptprogramm ist ein einzelner ROS-Knoten, der in einer Endlosschleife (`
 #### A. Die State Machine (Logischer Ablauf)
 Die Klasse `StorytellerStateMachine` koordiniert den physischen Ablauf. Sie hält den `StoryContext` (die bisherige Geschichte) und delegiert die Ausführung an spezialisierte Handler (`Intro`, `Storytelling`, `Outro`).
 
-#### B. Algorithmus: Face-Tracking
+#### B. Face-Tracking
 Damit der Roboter den Zuhörer während der Interaktion natürlich ansieht, implementieren wir einen eigenen Regelkreis im `FaceTrackerService`.
 * **Funktionsweise:**
     1.  Empfang der `Faces`-Nachricht von Nuitrack.
