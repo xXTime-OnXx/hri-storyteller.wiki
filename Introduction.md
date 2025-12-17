@@ -15,19 +15,19 @@ Das Ziel des Projekts besteht darin, ein interaktives Erzählsystem zu entwickel
 
 <img width="180" height="370" alt="high_level" src="https://github.com/user-attachments/assets/38b0cdfc-499f-465e-a47f-53a6bd60ae1a" />
 
-1. **Startup:** Initialisiert alle benötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die "State Machine".
+1. **Startup:** Initialisiert alle benötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die `State Machine`.
 2. **IDLE:** Roboter wartet, bis ein Gesicht erkannt wird.
 3. **INTRO:** Kurze Begrüßung, bevor die Interaktion beginnt.
 4. **TOPIC_SELECTION:** Nutzer wählt ein Thema für die Geschichte.
 5. **STORYTELLING:** Die Geschichte wird in mehreren Phasen erzählt. Das LLM liefert Story‑Abschnitte und Auswahlmöglichkeiten, der Nutzer beeinflusst den Verlauf.
-6. **OUTRO:** Der Roboter beendet die Geschichte und kehrt in den "IDLE"-Zustand zurück.
+6. **OUTRO:** Der Roboter beendet die Geschichte und kehrt in den `IDLE`-Zustand zurück.
 
 ## 1.4 Technologie-Stack (Überblick)
 Der folgende Technologie‑Stack gibt einen kompakten Überblick über alle zentral eingesetzten Komponenten, die für den Aufbau und Ablauf des Interactive Storyteller Systems notwendig sind:
 
 * **QTrobot Systemfunktionen:** Nutzung der integrierten QT‑APIs für Gestik, Mimik, TTS‑Ausgabe, Audio‑Playback und Face‑Tracking.
-* **LLM‑Integration:** Anbindung einer externen LLM‑API (z. B. Gemini) zur dynamischen Story‑Generierung, inklusive Verarbeitung von Story‑Chunks und Auswahlmöglichkeiten.
-* **Backend / Steuerlogik:** Python‑basierte "State Machine" (StorytellerStateMachine) zur Ablaufsteuerung aller States (IDLE, INTRO, TOPIC_SELECTION, STORYTELLING, OUTRO), sowie zur Verwaltung des Story‑Kontexts.
+* **LLM‑Integration:** Anbindung einer externen LLM‑API (Gemini) zur dynamischen Story‑Generierung, inklusive Verarbeitung von Story‑Chunks und Auswahlmöglichkeiten.
+* **Backend / Steuerlogik:** Python‑basierte `State Machine` (`StorytellerStateMachine`) zur Ablaufsteuerung aller States (`IDLE`, `INTRO`, `TOPIC_SELECTION`, `STORYTELLING`, `OUTRO`), sowie zur Verwaltung des Story‑Kontexts.
 * **Sprachverarbeitung:** QT‑Speech‑Recognition‑Proxy zur Erfassung von Nutzereingaben und zur Auswahl von Themen und Story‑Auswahlmöglichkeiten.
 * **Audio‑Generierung:** TTS‑Modell zum Erzeugen von Story‑Audiodateien sowie Nutzung vorab aufgenommener Audio‑Snippets (Intro, Outro, Warte‑Nachrichten).
 * **Tracking & Interaktion:** Nuitrack‑basierte Gesichtserkennung und ‑verfolgung zur Steuerung von Blickkontakt und Aktivierung der Interaktion.
@@ -40,4 +40,4 @@ Die folgenden externen Lösungen ergänzen die QTrobot‑Funktionen und bilden w
 * **Nuitrack Face Tracking:** Externes Tracking‑Framework, das für Gesichtserkennung und -verfolgung eingesetzt wird.
 * **QT Speech Recognition Proxy:** Externe Spracherkennungs‑Schnittstelle des QTrobot zur Aufnahme von Themenwünschen und Story‑Auswahlmöglichkeiten.
 * **QT TTS / Externes TTS‑Modell:** Kombination aus QT‑internem Audio‑System und zusätzlichem TTS‑Modell zur Erzeugung der Story‑Audiodateien.
-* **ROS‑Infrastruktur:** Dient als Kommunikationsschicht zwischen den Modulen des QTrobot und der "State Machine".
+* **ROS‑Infrastruktur:** Dient als Kommunikationsschicht zwischen den Modulen des QTrobot und der `State Machine`.
