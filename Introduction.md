@@ -36,8 +36,8 @@ Der folgende Technologie‑Stack gibt einen kompakten Überblick über alle zent
 ## 1.5 Externe Lösungen
 Die folgenden externen Lösungen ergänzen die QTrobot‑Funktionen und bilden wichtige Bausteine für die Umsetzung des "Interactive Storyteller" Systems:
 
-* **LLM‑API (Gemini):** Wird zur Generierung der Story‑Abschnitte, Entscheidungen und des finalen Story-Verlaufs verwendet.
-* **Nuitrack Face Tracking:** Externes Tracking‑Framework, das für Gesichtserkennung und -verfolgung eingesetzt wird.
-* **QT Speech Recognition Proxy:** Externe Spracherkennungs‑Schnittstelle des QTrobot zur Aufnahme von Themenwünschen und Story‑Auswahlmöglichkeiten.
-* **QT TTS / Externes TTS‑Modell:** Kombination aus QT‑internem Audio‑System und zusätzlichem TTS‑Modell zur Erzeugung der Story‑Audiodateien.
-* **ROS‑Infrastruktur:** Dient als Kommunikationsschicht zwischen den Modulen des QTrobot und der `State Machine`.
+* **Google Gemini API:** Dient als Cloud‑basiertes LLM zur Generierung der Story‑Abschnitte, Entscheidungen und des narrativen Verlaufs.
+* **Coqui TTS & FFmpeg:** Erzeugt lokal die Erzählerstimme und optimiert die Audioausgabe durch nachträgliche Signalverarbeitung.
+* **Nuitrack Face Tracking:** Erkennt und verfolgt den Nutzer anhand von Gesichts‑ und Skelettdaten.
+* **QT Speech Recognition Proxy:** Erfasst gesprochene Themenwünsche und Entscheidungsäußerungen während der Interaktion.
+* **ROS‑Infrastruktur:** Stellt die Kommunikationsschicht bereit, über welche die `State Machine` mit allen Modulen des QTrobot interagiert.
