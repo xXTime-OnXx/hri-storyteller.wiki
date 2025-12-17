@@ -6,7 +6,7 @@
 * Quick reference to external solutions used
 
 ## 1.1 Einführung
-Im HRI‑Projekt "Interactive Storyteller" haben wir mithilfe des QTrobot ein System entwickelt, welches nicht nur eine Geschichte erzählt, sondern die Nutzer auch aktiv in den Erzählprozess einbindet. Das System erlaubt es Themenwünsche einzubringen und Entscheidungen über den weiteren Verlauf der Handlung zu treffen, sodass die Geschichte dynamisch an die Eingaben des Nutzers angepasst wird.
+Im HRI‑Projekt "Interactive Storyteller" haben wir mithilfe des QTrobot ein System entwickelt, welches nicht nur eine Geschichte erzählt, sondern den Nutzer auch aktiv in den Erzählprozess einbindet. Das System erlaubt es Themenwünsche einzubringen und Entscheidungen über den weiteren Verlauf der Handlung zu treffen, sodass die Geschichte dynamisch an die Eingaben des Nutzers angepasst wird.
 
 ## 1.2 Ziel
 Das Ziel des Projekts besteht darin, ein interaktives Erzählsystem zu entwickeln, das die technischen Möglichkeiten des QTrobot nutzt, um eine dynamische und nutzerzentrierte Geschichte zu erzeugen. Dabei soll untersucht werden, wie sich bestehende QT‑Funktionen, wie zum Beispiel Gesichtstracking oder Sprachinteraktion, sinnvoll mit einer externen LLM‑API kombinieren lassen, um eine flexible und natürlich wirkende Interaktion zu ermöglichen. Neben der technischen Umsetzung mussten dabei auch grundlegende Aspekte der Mensch‑Roboter‑Interaktion berücksichtigt werden. Dazu gehören unter anderem Überlegungen zum Roboterdesign (z. B. Individualisierung und verständliche Affordances), zur verbale und non‑verbalen Kommunikation, zur räumlichen Interaktion sowie zur Sicherheit im Umgang mit dem Roboter.
