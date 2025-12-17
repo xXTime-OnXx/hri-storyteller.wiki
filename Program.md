@@ -1,4 +1,4 @@
-# 3 Program Flow & Executions
+# 3 Programmablauf
 
 * Main execution flow with sequence diagrams
 * Key user journeys or use cases
