@@ -4,3 +4,29 @@
 * High-level system architecture diagram
 * Technology stack overview
 * Quick reference to external solutions used
+
+## 1.1 Einführung
+Im HRI‑Projekt "Interactive Storyteller" haben wir mithilfe des QTrobot ein System entwickelt, welches nicht nur eine Geschichte erzählt, sondern die Nutzer auch aktiv in den Erzählprozess einbindet. Das System erlaubt es Themenwünsche einzubringen und Entscheidungen über den weiteren Verlauf der Handlung zu treffen, sodass die Geschichte dynamisch an die Eingaben des Nutzers angepasst wird.
+
+## 1.2 Ziel
+Das Ziel des Projekts besteht darin, ein interaktives Erzählsystem zu entwickeln, das die technischen Möglichkeiten des QTrobot nutzt, um eine dynamische und nutzerzentrierte Geschichte zu erzeugen. Dabei soll untersucht werden, wie sich bestehende QT‑Funktionen, wie zum Beispiel Gesichtstracking oder Sprachinteraktion, sinnvoll mit einer externen LLM‑API kombinieren lassen, um eine flexible und natürlich wirkende Interaktion zu ermöglichen. Neben der technischen Umsetzung mussten dabei auch grundlegende Aspekte der Mensch‑Roboter‑Interaktion berücksichtigt werden. Dazu gehören unter anderem Überlegungen zum Roboterdesign (z. B. Individualisierung und verständliche Affordances), zur verbale und non‑verbalen Kommunikation, zur räumlichen Interaktion sowie zur Sicherheit im Umgang mit dem Roboter.
+
+## 1.3 Systemübersicht
+
+(Grafik einfügen)
+
+1. *Startup:* Initialisiert alle benötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die "State Machine".
+2. *IDLE:* Roboter wartet, bis ein Gesicht erkannt wird.
+3. *INTRO:* Kurze Begrüßung, bevor die Interaktion beginnt.
+4. *TOPIC_SELECTION:* Nutzer wählen ein Thema für die Geschichte.
+5. *STORYTELLING:* Die Geschichte wird in mehreren Phasen erzählt. Das LLM liefert Story‑Abschnitte und Auswahlmöglichkeiten, die Nutzer beeinflussen den Verlauf.
+6. *OUTRO:* Der Roboter beendet die Geschichte und kehrt in den "IDLE"-Zustand zurück.
+
+## 1.4 Technologie-Stack (Überblick)
+*QTrobot Systemfunktionen:* Nutzung der integrierten QT‑APIs für Gestik, Mimik, TTS‑Ausgabe, Audio‑Playback und Face‑Tracking.
+*LLM‑Integration:* Anbindung einer externen LLM‑API (z. B. Gemini) zur dynamischen Story‑Generierung, inklusive Verarbeitung von Story‑Chunks und Auswahlmöglichkeiten.
+*Backend / Steuerlogik:* Python‑basierte State Machine („StorytellerStateMachine“) zur Ablaufsteuerung aller States (IDLE, INTRO, TOPIC_SELECTION, STORYTELLING, OUTRO), sowie zur Verwaltung des Story‑Kontexts.
+*Sprachverarbeitung:* QT‑Speech‑Recognition‑Proxy zur Erfassung von Nutzereingaben und zur Auswahl von Themen und Story‑Choices.
+*Audio‑Generierung:* TTS‑Modell zum Erzeugen von Story‑Audiodateien sowie Nutzung vorab aufgenommener Audio‑Snippets (Intro, Outro, Warte‑Nachrichten).
+*Tracking & Interaktion:* Nuitrack‑basierte Gesichtserkennung und ‑verfolgung zur Steuerung von Blickkontakt und Aktivierung der Interaktion.
+*Kommunikation:* ROS‑basierte Kommunikation zwischen den Modulen des QTrobot sowie API‑Requests an das LLM für Story‑Generierung.
