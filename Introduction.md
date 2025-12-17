@@ -18,8 +18,8 @@ Das Ziel des Projekts besteht darin, ein interaktives Erzählsystem zu entwickel
 1. **Startup:** Initialisiert alle benötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die "State Machine".
 2. **IDLE:** Roboter wartet, bis ein Gesicht erkannt wird.
 3. **INTRO:** Kurze Begrüßung, bevor die Interaktion beginnt.
-4. **TOPIC_SELECTION:** Nutzer wählen ein Thema für die Geschichte.
-5. **STORYTELLING:** Die Geschichte wird in mehreren Phasen erzählt. Das LLM liefert Story‑Abschnitte und Auswahlmöglichkeiten, die Nutzer beeinflussen den Verlauf.
+4. **TOPIC_SELECTION:** Nutzer wählt ein Thema für die Geschichte.
+5. **STORYTELLING:** Die Geschichte wird in mehreren Phasen erzählt. Das LLM liefert Story‑Abschnitte und Auswahlmöglichkeiten, der Nutzer beeinflusst den Verlauf.
 6. **OUTRO:** Der Roboter beendet die Geschichte und kehrt in den "IDLE"-Zustand zurück.
 
 ## 1.4 Technologie-Stack (Überblick)
