@@ -4,7 +4,7 @@ Dieses Kapitel beschreibt zunächst die logische Struktur mit ihren Komponenten,
 ## 2.1 Logisch
 Unsere Storytelling-Anwendung folgt einer zustandsbasierten Architektur mit klarer Trennung von Geschäftslogik und technischen Services. Das System orchestriert KI-generierte Geschichten, Roboter-Interaktionen und Benutzereingaben über eine zentrale State Machine.
 
-### Komponenten-Übersicht
+### 2.1.1 Komponenten-Übersicht
 
 Die Architektur gliedert sich in drei Hauptschichten:
 
@@ -20,9 +20,9 @@ Die Architektur gliedert sich in drei Hauptschichten:
 * **FaceTrackerService:** P-Controller für Kopfbewegungen. Nutzt Nuitrack-Gesichtsdaten und publiziert Pan/Tilt-Befehle. Sammelt parallel Emotionsdaten während des Trackings.
 
 **3. Infrastruktur-Schicht:**
-* **PlayAudioFileServer:** Separater ROS-Node für SSH-basierten Audio-Transfer zur Roboter-Peripherie. Überbrückt Container-Umgebung und physische Hardware.
+* **PlayAudioFileServer:** Separater ROS-Node für SSH-basierten Audio-Transfer zur Roboter-Peripherie. Überbrückt Container-Umgebung und physische Hardware. Die Implementierung dieser ROS-Node wurde vom Dozenten zur Verfügung gestellt.
 
-### Architektur-Muster
+### 2.1.2 Architektur-Muster
 
 **State Pattern:** Die `StorytellerStateMachine` implementiert das klassische State Pattern. Jeder Handler definiert seine eigene `handle()`-Methode und gibt den Folgezustand zurück. Dies ermöglicht klare Zustandsübergänge ohne verschachtelte Conditionals.
 
@@ -32,7 +32,7 @@ Die Architektur gliedert sich in drei Hauptschichten:
 
 **Facade Pattern:** Services kapseln komplexe Subsysteme. Der `RobotService` verbirgt z.B. die Komplexität von ROS-Kommunikation, TTS-Pipeline und Audio-Nachbearbeitung hinter einfachen Methoden wie `parallel_output()`.
 
-### Modul-Interaktionen
+### 2.1.3 Modul-Interaktionen
 
 Der typische Story-Ablauf zeigt das Zusammenspiel:
 
@@ -41,7 +41,9 @@ Der typische Story-Ablauf zeigt das Zusammenspiel:
 3. **Ausgabe:** Audio wird aus Queue gelesen → PlayAudioFileServer transferiert via SSH → Parallel werden Emotionen/Gesten über ROS-Publisher gesendet
 4. **Benutzereingabe:** InputService ruft Speech-Recognition-Service auf → Transkription wird im Context gespeichert → Nächster Chunk wird basierend auf Auswahl generiert
 
-### Separation of Concerns
+<div style="page-break-after: always;"></div>
+
+### 2.1.4 Separation of Concerns
 
 Die Architektur trennt konsequent Verantwortlichkeiten:
 
@@ -52,7 +54,7 @@ Die Architektur trennt konsequent Verantwortlichkeiten:
 ## 2.2 Physisch
 Unsere Anwendung folgt einer zentralisierten ROS-Knoten-Architektur, die durch Cloud-Ressourcen erweitert wird. Wir unterscheiden dabei zwischen der lokalen Verarbeitung auf dem Roboter (für Latenz-kritische Aufgaben und Datenschutz) und der externen Verarbeitung (für rechenintensive KI).
 
-### Hardware-Topologie
+### 2.2.1Hardware-Topologie
 
 Die physische Verteilung der Aufgaben gliedert sich in zwei Hauptkomponenten:
 

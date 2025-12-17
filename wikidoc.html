@@ -1,0 +1,485 @@
+<html>
+ <head>
+  <STYLE type='text/css'>
+	html { font-family: Verdana, Geneva, sans-serif; font-size: 13px; }
+	.covertitle { padding-top: 40%; text-align: right; font-size: 40px; }
+	.generated { font-size: 12px; }
+
+	table { border-collapse: collapse;  margin: 1em auto 1em auto; width: 90%; border: 1px solid #ccc; }
+	tr td:first-child { border-right: 1px solid #ccc; width: 2.5cm !important;  }
+	table tr:first-child { background-color: #ddd; }
+	table td { font-family: Verdana,Geneva,sans-serif; font-size: 8pt; vertical-align: top; padding: 5px; }
+
+	h1 { page-break-before: always; font-size: 26.6px; }
+	h2 { margin-top: 3ex; font-size: 20px; }
+	h3 { margin-top: 3ex; 13.3px}
+
+	.breakbefore { page-break-before: always; }
+	.wiki_only { display: none; }
+  </STYLE>
+ </head>
+ <body>
+<!-- WIKIDOC CONFIG
+--filename documentation.pdf
+--page-size A4
+--margin-top 2cm
+--margin-left 2cm
+--margin-bottom 2cm
+--margin-right 2cm
+--footer-font-name Verdana
+--footer-font-size 6
+--footer-spacing 10
+--footer-right [page]
+WIKIDOC CONFIG -->
+
+<!-- WIKIDOC HTMLHEAD
+<html>
+ <head>
+  <STYLE type='text/css'>
+    html { font-family: Verdana, Geneva, sans-serif; font-size: 13px; }
+    .covertitle { padding-top: 40%; text-align: right; font-size: 40px; }
+    .generated { font-size: 12px; }
+
+    table { border-collapse: collapse;  margin: 1em auto 1em auto; width: 90%; border: 1px solid #ccc; }
+    tr td:first-child { border-right: 1px solid #ccc; width: 2.5cm !important;  }
+    table tr:first-child { background-color: #ddd; }
+    table td { font-family: Verdana,Geneva,sans-serif; font-size: 8pt; vertical-align: top; padding: 5px; }
+
+    h1 { page-break-before: always; font-size: 26.6px; }
+    h2 { margin-top: 3ex; font-size: 20px; }
+    h3 { margin-top: 3ex; 13.3px}
+
+    .breakbefore { page-break-before: always; }
+    .wiki_only { display: none; }
+  </STYLE>
+ </head>
+ <body>
+WIKIDOC HTMLHEAD -->
+
+<!-- WIKIDOC HTMLFOOT
+ </body>
+</html>
+WIKIDOC HTMLFOOT -->
+
+<!-- the following WIKIDOC comments are optional -->
+
+<!-- WIKIDOC COVER
+<div class='covertitle'><b>Example</b> Documentation<br><span class='generated'>generated from github wiki: 17.12.2025</span></div>
+WIKIDOC COVER -->
+
+<!-- WIKIDOC TOCXSL
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:outline="http://wkhtmltopdf.org/outline"
+                xmlns="http://www.w3.org/1999/xhtml">
+  <xsl:output doctype-public="-//W3C//DTD XHTML 1.0 Strict//EN"
+              doctype-system="http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"
+              indent="yes" />
+  <xsl:template match="outline:outline">
+    <html>
+      <head>
+        <title>Contents</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <style>
+          h1 {
+            text-align: left;
+            font-size: 26.6px;
+            font-family: verdana;
+          }
+          div {border-bottom: 1px dashed rgb(200,200,200);}
+          span {float: right;}
+          li {list-style: none;}
+          ul {
+            font-size: 13px;
+            font-family: verdana;
+          }
+          ul ul {font-size: 85%; }
+          ul {padding-left: 0em; }
+          ul ul {padding-left: 1em;}
+          a {text-decoration:none; color: black;}
+          ul.toplevel li { margin-bottom: 1em;  }
+          ul.sublevels li { margin-bottom: 0em;  }
+          ul li:last-child { margin-bottom: 1em; }
+        </style>
+      </head>
+      <body>
+        <h1>Contents</h1>
+        <ul class="toplevel"><xsl:apply-templates select="outline:item/outline:item"/></ul>
+      </body>
+    </html>
+  </xsl:template>
+  <xsl:template match="outline:item">
+     <li>
+      <xsl:if test="(@title!='') and (@title!='Contents')">
+        <div>
+          <a>
+            <xsl:if test="@link">
+              <xsl:attribute name="href"><xsl:value-of select="@link"/></xsl:attribute>
+            </xsl:if>
+            <xsl:if test="@backLink">
+              <xsl:attribute name="name"><xsl:value-of select="@backLink"/></xsl:attribute>
+            </xsl:if>
+            <xsl:value-of select="@title" /> 
+          </a>
+          <span> <xsl:value-of select="@page" /> </span>
+        </div>
+      </xsl:if>
+      <ul class="sublevels">
+        <xsl:comment>added to prevent self-closing tags in QtXmlPatterns</xsl:comment>
+        <xsl:apply-templates select="outline:item"/>
+      </ul>
+    </li>
+  </xsl:template>
+</xsl:stylesheet>
+WIKIDOC TOCXSL -->
+
+<!-- end of wikidoc config section -->
+
+<h1 id="1-einf&#xFC;hrung--system&#xFC;bersicht">1 Einf&#xFC;hrung &amp;
+System&#xFC;bersicht</h1>
+<h2 id="11-einf&#xFC;hrung">1.1 Einf&#xFC;hrung</h2>
+<p>Im HRI&#x2011;Projekt "Interactive Storyteller" haben wir mithilfe des
+QTrobot ein System entwickelt, welches nicht nur eine Geschichte
+erz&#xE4;hlt, sondern den Nutzer auch aktiv in den Erz&#xE4;hlprozess einbindet.
+Das System erlaubt es Themenw&#xFC;nsche einzubringen und Entscheidungen &#xFC;ber
+den weiteren Verlauf der Handlung zu treffen, sodass die Geschichte
+dynamisch an die Eingaben des Nutzers angepasst wird.</p>
+<h2 id="12-ziel">1.2 Ziel</h2>
+<p>Das Ziel des Projekts besteht darin, ein interaktives Erz&#xE4;hlsystem zu
+entwickeln, das die technischen M&#xF6;glichkeiten des QTrobot nutzt, um eine
+dynamische und nutzerzentrierte Geschichte zu erzeugen. Dabei soll
+untersucht werden, wie sich bestehende QT&#x2011;Funktionen, wie zum Beispiel
+Gesichtstracking oder Sprachinteraktion, sinnvoll mit einer externen
+LLM&#x2011;API kombinieren lassen, um eine flexible und nat&#xFC;rlich wirkende
+Interaktion zu erm&#xF6;glichen. Neben der technischen Umsetzung mussten
+dabei auch grundlegende Aspekte der Mensch&#x2011;Roboter&#x2011;Interaktion
+ber&#xFC;cksichtigt werden. Dazu geh&#xF6;ren unter anderem &#xDC;berlegungen zum
+Roboterdesign (z.&#x202F;B. Individualisierung und verst&#xE4;ndliche Affordances),
+zur verbale und non&#x2011;verbalen Kommunikation, zur r&#xE4;umlichen Interaktion
+sowie zur Sicherheit im Umgang mit dem Roboter.</p>
+<h2 id="13-system&#xFC;bersicht">1.3 System&#xFC;bersicht</h2>
+<img width="180" height="370" alt="high_level" src="https://github.com/user-attachments/assets/38b0cdfc-499f-465e-a47f-53a6bd60ae1a" />
+
+<ol type="1">
+<li><strong>Startup:</strong> Initialisiert alle ben&#xF6;tigten Module (LLM,
+ROS, TTS, Face&#x2011;Tracking, Speech&#x2011;Recognition) und startet die
+<code>State Machine</code>.</li>
+<li><strong>IDLE:</strong> Roboter wartet, bis ein Gesicht erkannt
+wird.</li>
+<li><strong>INTRO:</strong> Kurze Begr&#xFC;&#xDF;ung, bevor die Interaktion
+beginnt.</li>
+<li><strong>TOPIC_SELECTION:</strong> Nutzer w&#xE4;hlt ein Thema f&#xFC;r die
+Geschichte.</li>
+<li><strong>STORYTELLING:</strong> Die Geschichte wird in mehreren
+Phasen erz&#xE4;hlt. Das LLM liefert Story&#x2011;Abschnitte und
+Auswahlm&#xF6;glichkeiten, der Nutzer beeinflusst den Verlauf.</li>
+<li><strong>OUTRO:</strong> Der Roboter beendet die Geschichte und kehrt
+in den <code>IDLE</code>-Zustand zur&#xFC;ck.</li>
+</ol>
+
+<h1 id="2-architektur">2 Architektur</h1>
+<p>Dieses Kapitel beschreibt zun&#xE4;chst die logische Struktur mit ihren
+Komponenten, Mustern und Interaktionen, anschliessend die physische
+Verteilung auf Hardware-Komponenten und Netzwerk-Topologie.</p>
+<h2 id="21-logisch">2.1 Logisch</h2>
+<p>Unsere Storytelling-Anwendung folgt einer zustandsbasierten
+Architektur mit klarer Trennung von Gesch&#xE4;ftslogik und technischen
+Services. Das System orchestriert KI-generierte Geschichten,
+Roboter-Interaktionen und Benutzereingaben &#xFC;ber eine zentrale State
+Machine.</p>
+<h3 id="211-komponenten-&#xFC;bersicht">2.1.1 Komponenten-&#xDC;bersicht</h3>
+<p>Die Architektur gliedert sich in drei Hauptschichten:</p>
+<p><strong>1. Core-Schicht (Gesch&#xE4;ftslogik):</strong></p>
+<ul>
+<li><strong>StorytellerStateMachine:</strong> Zentrale Orchestrierung
+der Anwendung. Verwaltet f&#xFC;nf Zust&#xE4;nde (IDLE, INTRO, TOPIC_SELECTION,
+STORYTELLING, OUTRO) und delegiert die Ausf&#xFC;hrung an spezialisierte
+Handler.</li>
+<li><strong>State Handlers:</strong> F&#xFC;nf Handler implementieren
+zustandsspezifisches Verhalten. Der <code>StorytellingHandler</code> ist
+das Herzst&#xFC;ck und koordiniert Story-Generierung, parallele
+Audio-Verarbeitung und Face-Tracking.</li>
+<li><strong>StoryContext:</strong> Shared Memory f&#xFC;r Topic,
+Story-Historie und Benutzer-Entscheidungen. Wird zwischen allen Handlers
+geteilt.</li>
+</ul>
+<p><strong>2. Service-Schicht (Technische Abstraktion):</strong></p>
+<ul>
+<li><strong>LLMService:</strong> Kommunikation mit Google Gemini API
+(<code>gemini-2.5-flash-lite</code>). Baut strukturierte Prompts auf und
+parst JSON-Antworten mit Story-Chunks, Emotionen und
+Auswahloptionen.</li>
+<li><strong>RobotService:</strong> Fassade f&#xFC;r alle Roboter-Funktionen.
+Implementiert lokale TTS-Generierung (Coqui TTS, Modell vctk/vits),
+Audio-Nachbearbeitung (ffmpeg) und koordiniert ROS-Publisher f&#xFC;r
+Emotionen/Gesten mit ROS-Services f&#xFC;r Audio-Wiedergabe.</li>
+<li><strong>InputService:</strong> Abstrahiert Spracheingabe &#xFC;ber Custom
+ROS Service f&#xFC;r Speech-to-Text.</li>
+<li><strong>FaceTrackerService:</strong> P-Controller f&#xFC;r
+Kopfbewegungen. Nutzt Nuitrack-Gesichtsdaten und publiziert
+Pan/Tilt-Befehle. Sammelt parallel Emotionsdaten w&#xE4;hrend des
+Trackings.</li>
+</ul>
+<p><strong>3. Infrastruktur-Schicht:</strong></p>
+<ul>
+<li><strong>PlayAudioFileServer:</strong> Separater ROS-Node f&#xFC;r
+SSH-basierten Audio-Transfer zur Roboter-Peripherie. &#xDC;berbr&#xFC;ckt
+Container-Umgebung und physische Hardware. Die Implementierung dieser
+ROS-Node wurde vom Dozenten zur Verf&#xFC;gung gestellt.</li>
+</ul>
+<h3 id="212-architektur-muster">2.1.2 Architektur-Muster</h3>
+<p><strong>State Pattern:</strong> Die
+<code>StorytellerStateMachine</code> implementiert das klassische State
+Pattern. Jeder Handler definiert seine eigene
+<code>handle()</code>-Methode und gibt den Folgezustand zur&#xFC;ck. Dies
+erm&#xF6;glicht klare Zustands&#xFC;berg&#xE4;nge ohne verschachtelte Conditionals.</p>
+<p><strong>Dependency Injection:</strong> Alle Services werden zentral
+in der State Machine instanziiert und an Handler weitergereicht. Dies
+erleichtert Testing und vermeidet redundante Initialisierungen (z.B.
+TTS-Modell-Loading).</p>
+<p><strong>Producer-Consumer:</strong> Der <code>RobotService</code>
+nutzt eine Queue f&#xFC;r parallele Audio-Generierung. W&#xE4;hrend Story-Chunks
+generiert werden, l&#xE4;uft bereits die TTS-Synthese im Hintergrund. Dies
+reduziert wahrnehmbare Latenz erheblich.</p>
+<p><strong>Facade Pattern:</strong> Services kapseln komplexe
+Subsysteme. Der <code>RobotService</code> verbirgt z.B. die Komplexit&#xE4;t
+von ROS-Kommunikation, TTS-Pipeline und Audio-Nachbearbeitung hinter
+einfachen Methoden wie <code>parallel_output()</code>.</p>
+<h3 id="213-modul-interaktionen">2.1.3 Modul-Interaktionen</h3>
+<p>Der typische Story-Ablauf zeigt das Zusammenspiel:</p>
+<ol type="1">
+<li><strong>Story-Generierung:</strong> Handler erstellt Prompt &#x2192;
+LLMService ruft Gemini API auf &#x2192; JSON-Response mit story_chunks wird
+geparst &#x2192; Chunks landen im StoryContext</li>
+<li><strong>Parallele Verarbeitung:</strong> F&#xFC;r jeden Chunk wird
+Audio-Generierung gestartet &#x2192; WAV-Dateien werden in Queue gelegt &#x2192;
+Handler startet Face-Tracking</li>
+<li><strong>Ausgabe:</strong> Audio wird aus Queue gelesen &#x2192;
+PlayAudioFileServer transferiert via SSH &#x2192; Parallel werden
+Emotionen/Gesten &#xFC;ber ROS-Publisher gesendet</li>
+<li><strong>Benutzereingabe:</strong> InputService ruft
+Speech-Recognition-Service auf &#x2192; Transkription wird im Context
+gespeichert &#x2192; N&#xE4;chster Chunk wird basierend auf Auswahl generiert</li>
+</ol>
+<div style="page-break-after: always;"></div>
+
+<h3 id="214-separation-of-concerns">2.1.4 Separation of Concerns</h3>
+<p>Die Architektur trennt konsequent Verantwortlichkeiten:</p>
+<ul>
+<li><strong>Vertikal (nach Schicht):</strong> Core-Schicht kennt keine
+ROS-Details. Services kennen keine Story-Logik. Handler orchestrieren
+nur, implementieren aber keine technischen Details.</li>
+<li><strong>Horizontal (nach Funktion):</strong> LLM-Prompts
+(<code>prompt.py</code>) sind getrennt von API-Kommunikation.
+Audio-Koordination ist getrennt von TTS-Generierung und Transfer.</li>
+<li><strong>Daten vs. Logik:</strong> <code>StoryContext</code> ist
+reines Datenobjekt ohne Gesch&#xE4;ftslogik. Services sind zustandslos (au&#xDF;er
+technischer Caches).</li>
+</ul>
+<h2 id="22-physisch">2.2 Physisch</h2>
+<p>Unsere Anwendung folgt einer zentralisierten ROS-Knoten-Architektur,
+die durch Cloud-Ressourcen erweitert wird. Wir unterscheiden dabei
+zwischen der lokalen Verarbeitung auf dem Roboter (f&#xFC;r Latenz-kritische
+Aufgaben und Datenschutz) und der externen Verarbeitung (f&#xFC;r
+rechenintensive KI).</p>
+<h3 id="221hardware-topologie">2.2.1Hardware-Topologie</h3>
+<p>Die physische Verteilung der Aufgaben gliedert sich in zwei
+Hauptkomponenten:</p>
+<ol type="1">
+<li><p><strong>QTRobot PC:</strong> Dies ist das Herzst&#xFC;ck unserer
+physischen Architektur, in dem Fall der Container, den wir benutzen
+konnten. Hier l&#xE4;uft der ROS-Master und unser prim&#xE4;rer
+Applikations-Knoten. Dieser hostet die
+<code>StorytellerStateMachine</code>, die Zustandsverwaltung, die lokale
+TTS-Generierung (Coqui) und das Head-Tracking. Er nutzt CPU und RAM
+intensiv f&#xFC;r die Audio-Synthese und Bildverarbeitung.</p></li>
+<li><p><strong>QTRobot Peripherie &amp; Controller:</strong> Die
+Sensoren und Aktoren des QTRobots.</p></li>
+</ol>
+<ul>
+<li>Kamera &amp; Nuitrack: Die Middleware Nuitrack l&#xE4;uft als
+Hintergrunddienst und liefert vorverarbeitete Skelett-Daten an unseren
+Knoten.</li>
+<li>Mikrofon &amp; Audio: Unser <code>InputService</code> greift &#xFC;ber
+ROS-Services auf die Audio-Hardware zu.</li>
+<li>Motoren: Der <code>RobotService</code> und
+<code>FaceTrackerService</code> sendet Befehle an die Motor-Controller
+(Head/Arms).</li>
+</ul>
+
+<h1 id="3-programmablauf">3 Programmablauf</h1>
+<img width="100%" alt="drawio_HRI" src="https://github.com/user-attachments/assets/3331fd66-947f-46a8-b251-da18b10e0416" />
+
+<p>Das Flowchart bildet den gesamten Ablauf des interaktiven
+Storytelling-Systems ab. Es zeigt die f&#xFC;nf zentralen Zust&#xE4;nde, sowie die
+&#xDC;berg&#xE4;nge, der <code>State Machine</code>: Startup, <code>IDLE</code>,
+<code>INTRO</code>, <code>TOPIC_SELECTION</code>,
+<code>STORYTELLING</code> und <code>OUTRO</code>. Der Prozess beginnt
+mit der Initialisierung s&#xE4;mtlicher Systemkomponenten und f&#xFC;hrt
+anschlie&#xDF;end &#xFC;ber eine ereignisgesteuerte Logik durch die Interaktion
+mit dem Nutzer. Das Diagramm verdeutlicht, wie Gesichtserkennung,
+Audioausgabe, Sprachverarbeitung, LLM-Anfragen und Kontextverwaltung
+ineinandergreifen, um eine dynamische und adaptive Geschichte zu
+erzeugen. Nach Abschluss einer Story kehrt das System wieder in den
+<code>IDLE</code>-Zustand zur&#xFC;ck und ist bereit f&#xFC;r eine neue
+Interaktion.</p>
+<h2 id="31-systemstart">3.1 Systemstart</h2>
+<p>Im Startup-Prozess wird zun&#xE4;chst die
+<code>StorytellerStateMachine</code> erzeugt, welche die Verwaltung
+aller Zust&#xE4;nde &#xFC;bernimmt. Anschliessend initialisiert das System die
+Gemini API, startet den ROS-Node, l&#xE4;dt das TTS-Modell, richtet den
+Speech-Recognition-Proxy ein und konfiguriert die
+Nuitrack-Face-Tracking-Parameter. Zus&#xE4;tzlich wird der Story-Z&#xE4;hler
+gesetzt und der initiale Zustand auf <code>IDLE</code> gestellt. Danach
+beginnt eine Endlosschleife, in der die <code>State Machine</code>
+kontinuierlich ausgef&#xFC;hrt wird.</p>
+<h2 id="32-wartezustand-idle">3.2 Wartezustand (Idle)</h2>
+<p>Im <code>IDLE</code>-Zustand wartet das System passiv auf eine
+Person. Ein kontinuierlicher Face-Tracking-Loop l&#xE4;uft so lange, bis ein
+Gesicht erkannt wird. Sobald dies geschieht, stoppt das System das
+Tracking und wechselt in den <code>INTRO</code>-Zustand. Wird kein
+Gesicht erkannt, verbleibt das System dauerhaft in dieser Schleife.</p>
+<h2 id="33-begr&#xFC;ssung">3.3 Begr&#xFC;ssung</h2>
+<p>Der <code>INTRO</code>-Zustand dient als Begr&#xFC;ssungsphase. Das System
+startet erneut das Face-Tracking, spielt eine vor aufgezeichnete
+Intro-Audiodatei ab und beendet anschliessend das Tracking. Danach
+erfolgt der &#xDC;bergang in den Zustand <code>TOPIC_SELECTION</code>, in dem
+die eigentliche Interaktion beginnt.</p>
+<h2 id="34-themenauswahl">3.4 Themenauswahl</h2>
+<p>In der <code>TOPIC_SELECTION</code> fordert der Roboter den Nutzer
+auf, ein Thema f&#xFC;r die Geschichte zu nennen. Dazu startet das System das
+Face-Tracking und spielt eine vor aufgezeichnete Audioanweisung ab.
+Anschliessend wird die Spracherkennung aktiviert und das System wartet
+auf eine Antwort. Wird ein Thema erkannt, wird es im Kontext
+gespeichert. Falls die Spracherkennung scheitert, gibt der Roboter eine
+Fehlermeldung aus und wiederholt den Zustand. Sobald ein g&#xFC;ltiges Thema
+vorliegt, erzeugt das System eine kurze TTS-Ausgabe, in der das gew&#xE4;hlte
+Thema best&#xE4;tigt wird und begleitet diese mit einer passenden Emotion.
+Danach wird das Face-Tracking beendet und das System wechselt in den
+<code>STORYTELLING</code>-Zustand.</p>
+<h2 id="35-geschichtenerz&#xE4;hlung">3.5 Geschichtenerz&#xE4;hlung</h2>
+<p>Der <code>STORYTELLING</code>-Zustand bildet den Kern des Systems und
+ist in drei Phasen unterteilt, die abh&#xE4;ngig vom aktuellen Story-Z&#xE4;hler
+durchlaufen werden. In der ersten Phase, die nur beim Start der
+Geschichte ausgef&#xFC;hrt wird, erzeugt das LLM auf Basis des gew&#xE4;hlten
+Themas eine erste Struktur aus Story-Abschnitten und
+Auswahlm&#xF6;glichkeiten. W&#xE4;hrend das System eine kurze Wartebotschaft
+abspielt, werden die Inhalte in den Kontext &#xFC;bernommen und alle
+ben&#xF6;tigten Audiodateien generiert. Die Story-Abschnitte werden
+anschliessend mit passenden Emotionen und Gesten pr&#xE4;sentiert. Danach
+h&#xF6;rt das System auf die Nutzerwahl; falls keine eindeutige Antwort
+erkannt wird, wird eine zuf&#xE4;llige Option gew&#xE4;hlt. Der Story-Z&#xE4;hler wird
+erh&#xF6;ht und das System kehrt in den <code>STORYTELLING</code>-Zustand
+zur&#xFC;ck.</p>
+<p>In der fortlaufenden Phase wird derselbe Ablauf wiederholt, jedoch
+unter Einbezug der bisherigen Story-Historie. Das LLM erh&#xE4;lt also den
+gesamten bisherigen Kontext, um eine konsistente Fortsetzung zu
+erzeugen. Auch hier werden die neuen Story-Abschnitte pr&#xE4;sentiert, die
+Nutzerwahl abgefragt und der Story-Z&#xE4;hler erh&#xF6;ht, bevor das System
+erneut in den <code>STORYTELLING</code>-Zustand zur&#xFC;ckkehrt.</p>
+<p>Sobald der Story-Z&#xE4;hler den definierten Maximalwert erreicht, beginnt
+die finale Phase. Das LLM erzeugt einen abschliessenden Story-Abschnitt
+ohne weitere Auswahlm&#xF6;glichkeiten. Die finalen Inhalte werden wie zuvor
+verarbeitet, mit Emotionen und Gesten pr&#xE4;sentiert und anschliessend wird
+das Face-Tracking beendet. Danach wechselt das System in den
+<code>OUTRO</code>-Zustand.</p>
+<h2 id="36-verabschiedung">3.6 Verabschiedung</h2>
+<p>Im <code>OUTRO</code>-Zustand verabschiedet sich das System von dem
+Nutzer. Dazu startet es das Face-Tracking, spielt eine vor
+aufgezeichnete Outro-Audiodatei ab und beendet das Tracking wieder.
+Anschliessend kehrt das System wieder in den <code>IDLE</code>-Zustand
+zur&#xFC;ck. Damit beginnt der gesamte Ablauf erneut und das System ist
+bereit f&#xFC;r eine weitere Geschichte.</p>
+
+<h1 id="4-externe-l&#xF6;sungen-und-algorithmen">4 Externe L&#xF6;sungen und
+Algorithmen</h1>
+<p>Um die Funktionalit&#xE4;t unseres interaktiven Storytellings zu
+gew&#xE4;hrleisten, greifen wir auf eine Kombination aus Cloud-Services und
+lokalen Bibliotheken zur&#xFC;ck.</p>
+<h2 id="41-story--logik-google-gemini-api-cloud-service">4.1 Story &amp;
+Logik: Google Gemini API (Cloud Service)</h2>
+<p>F&#xFC;r die dynamische Generierung der Geschichte nutzen wir das Large
+Language Model (LLM) von Google.</p>
+<ul>
+<li><strong>Service:</strong> Google Gemini API</li>
+<li><strong>Modell:</strong> <code>gemini-2.5-flash-lite</code></li>
+<li><strong>Verwendung:</strong> Dieser Service fungiert als das
+"kreative Gehirn" des Roboters. Wir senden hier immer die gesamte Story
+und die getroffenen Entscheidungen des Users mit.</li>
+<li><strong>Technische Integration:</strong>
+<ul>
+<li>Die Kommunikation erfolgt &#xFC;ber eine
+<strong>REST-Schnittstelle</strong>
+(<code>requests</code>-Library).</li>
+<li>Der Output wird als <strong>JSON-Objekt</strong> angefordert und
+geparst, um den reinen Text von den Emotionen und Gesten zu
+trennen.</li>
+</ul></li>
+</ul>
+<h2 id="42-sprachsynthese-coqui-tts--ffmpeg">4.2 Sprachsynthese: Coqui
+TTS &amp; FFmpeg</h2>
+<p>Um dem Roboter eine angenehme, nicht-robotische Erz&#xE4;hlstimme zu
+verleihen, benutzen wir ein TTS-Modell, welches lokal ausgef&#xFC;hrt
+wird.</p>
+<ul>
+<li><strong>Bibliothek:</strong> Coqui TTS</li>
+<li><strong>Modell:</strong> <code>tts_models/en/vctk/vits</code></li>
+<li><strong>Verwendung:</strong> Umwandlung der generierten
+Text-Antworten in Audio-Dateien (<code>.wav</code>).</li>
+<li><strong>Technische Integration:</strong>
+<ul>
+<li>Als Sprecher-ID wurde <strong><code>p230</code></strong> (m&#xE4;nnliche
+Stimme) gew&#xE4;hlt, da diese eine angenehme Tiefe f&#xFC;r das Storytelling
+besitzt.</li>
+<li><strong>Audio-Post-Processing (FFmpeg):</strong> Die generierten
+Audio-Dateien werden direkt im Anschluss durch <code>FFmpeg</code> (via
+<code>subprocess</code>) bearbeitet. Dabei reduzieren wir die
+Geschwindigkeit (<code>atempo=0.85</code>) und erh&#xF6;hen die Lautst&#xE4;rke
+(<code>volume=5dB</code>), um eine ruhigere, verst&#xE4;ndlichere Erz&#xE4;hlweise
+zu erreichen.</li>
+</ul></li>
+</ul>
+<h2 id="43-wahrnehmung-nuitrack-middleware-lokale-middleware">4.3
+Wahrnehmung: Nuitrack Middleware (Lokale Middleware)</h2>
+<p>F&#xFC;r die visuelle Interaktion greifen wir auf die im QTRobot
+integrierte Middleware zur&#xFC;ck.</p>
+<ul>
+<li><strong>Software:</strong> Nuitrack SDK</li>
+<li><strong>Verwendung:</strong> Erkennung des Benutzers und dessen
+Emotionen.</li>
+<li><strong>Funktion:</strong> Nuitrack liefert uns die
+<strong>Skelett-Daten</strong> und <strong>Gesichtsparameter</strong>.
+Diese Rohdaten nutzen wir im <code>FaceTrackerService</code>, um
+festzustellen, ob eine Person anwesend ist und diese dann zu
+tracken.</li>
+</ul>
+<h2 id="44-algorithmen">4.4 Algorithmen</h2>
+<p>Unser Hauptprogramm ist ein einzelner ROS-Knoten, der in einer
+Endlosschleife (<code>while True</code>) eine <strong>Finite State
+Machine (FSM)</strong> ausf&#xFC;hrt.</p>
+<h3 id="a-die-state-machine-logischer-ablauf">A. Die State Machine
+(Logischer Ablauf)</h3>
+<p>Die Klasse <code>StorytellerStateMachine</code> koordiniert den
+physischen Ablauf. Sie h&#xE4;lt den <code>StoryContext</code> (die bisherige
+Geschichte) und delegiert die Ausf&#xFC;hrung an spezialisierte Handler
+(<code>Intro</code>, <code>Storytelling</code>, <code>Outro</code>).</p>
+<h3 id="b-face-tracking">B. Face-Tracking</h3>
+<p>Damit der Roboter den Zuh&#xF6;rer w&#xE4;hrend der Interaktion nat&#xFC;rlich
+ansieht, implementieren wir einen eigenen Regelkreis im
+<code>FaceTrackerService</code>.</p>
+<ul>
+<li><strong>Funktionsweise:</strong>
+<ol type="1">
+<li>Empfang der <code>Faces</code>-Nachricht von Nuitrack.</li>
+<li>Berechnung des Mittelpunkts zwischen den Augen
+(<code>eye_mid</code>).</li>
+<li>Berechnung des Fehlers zur Bildmitte
+(<code>error = eye_mid - center</code>).</li>
+<li>Berechnung der Stellgr&#xF6;sse f&#xFC;r die Kopfmotoren:
+<code>command = Gain * error</code>.</li>
+</ol></li>
+</ul>
+
+</body>
+</html>
