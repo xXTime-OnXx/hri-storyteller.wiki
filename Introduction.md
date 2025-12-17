@@ -13,9 +13,11 @@ Das Ziel des Projekts besteht darin, ein interaktives Erzählsystem zu entwickel
 
 ## 1.3 Systemübersicht
 
-(Grafik einfügen)
+![alt](url)
 
-1. **Startup:** Initialisiert alle benötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die "State Machine".
+1. **Startup:** Initialisiert alle be
+<img width="180" height="370" alt="high_level" src="https://github.com/user-attachments/assets/38b0cdfc-499f-465e-a47f-53a6bd60ae1a" />
+nötigten Module (LLM, ROS, TTS, Face‑Tracking, Speech‑Recognition) und startet die "State Machine".
 2. **IDLE:** Roboter wartet, bis ein Gesicht erkannt wird.
 3. **INTRO:** Kurze Begrüßung, bevor die Interaktion beginnt.
 4. **TOPIC_SELECTION:** Nutzer wählen ein Thema für die Geschichte.
